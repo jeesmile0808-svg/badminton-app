@@ -175,12 +175,14 @@ function render() {
       render();
     });
   });
-  bodyRows.querySelectorAll('[data-remove]').forEach(btn => {
+bodyRows.querySelectorAll('[data-remove]').forEach(btn => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.remove);
       const name = roster.players[idx];
       roster.players.splice(idx, 1);
-      delete state.players[name];
+      if (!roster.players.includes(name)) {
+        delete state.players[name];
+      }
       markDirty();
       render();
     });
@@ -205,12 +207,16 @@ function renderSummary(totals) {
 document.getElementById('addPlayerBtn').addEventListener('click', () => {
   const name = prompt('ชื่อสมาชิกใหม่:');
   if (!name) return;
-  roster.players.push(name.trim());
-  state.players[name.trim()] = { online: false, games: 0 };
+  const trimmed = name.trim();
+  if (roster.players.includes(trimmed)) {
+    toast('มีชื่อนี้อยู่แล้วในตาราง ไม่เพิ่มซ้ำ');
+    return;
+  }
+  roster.players.push(trimmed);
+  state.players[trimmed] = { online: false, games: 0 };
   markDirty();
   render();
 });
-
 document.getElementById('dateInput').addEventListener('change', (e) => {
   state.date = e.target.value;
   markDirty();
