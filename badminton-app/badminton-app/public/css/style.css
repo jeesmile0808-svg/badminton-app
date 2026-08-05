@@ -274,6 +274,6 @@ input.games-input:disabled { background: #f3f4f6; color: #9ca3af; }
 /* คอลัมน์สุดท้าย (รวม) ให้ตัวใหญ่ขึ้น */
 table td:last-child,
 table th:last-child {
-  font-size: 20px;
+  font-size: 25px;
   font-weight: 700;
 }
