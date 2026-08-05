@@ -271,3 +271,9 @@ input.games-input:disabled { background: #f3f4f6; color: #9ca3af; }
 }
 .receipt-a4 .r-grand .r-amount { font-size: 34px; font-weight: 800; display: block; margin-top: 6px; }
 .receipt-a4 .r-footer { text-align: center; color: #9ca3af; font-size: 12px; margin-top: 32px; }
+/* คอลัมน์สุดท้าย (รวม) ให้ตัวใหญ่ขึ้น */
+table td:last-child,
+table th:last-child {
+  font-size: 20px;
+  font-weight: 700;
+}
