@@ -280,10 +280,9 @@ table th:last-child {
   font-size: 25px;
   font-weight: 700;
 }
-#attTable th:nth-child(1),
-#attTable th:nth-child(2),
-#attTable td:nth-child(1),
-#attTable td:nth-child(2),
-#attTable .name-input {
+#receiptTemplate table th:nth-child(1),
+#receiptTemplate table th:nth-child(2),
+#receiptTemplate table td:nth-child(1),
+#receiptTemplate table td:nth-child(2) {
   font-size: 25px !important;
 }
