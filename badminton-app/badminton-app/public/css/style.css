@@ -284,3 +284,9 @@ table th:last-child {
 #attTable .name-input {
   font-size: 30px;
 }
+#receiptTemplate table th:nth-child(1),
+#receiptTemplate table th:nth-child(2),
+#receiptTemplate table td:nth-child(1),
+#receiptTemplate table td:nth-child(2) {
+  font-size: 25px !important;
+}
