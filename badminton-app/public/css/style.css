@@ -280,3 +280,10 @@ table th:last-child {
   font-size: 25px;
   font-weight: 700;
 }
+#attTable th:nth-child(1),
+#attTable th:nth-child(2),
+#attTable td:nth-child(1),
+#attTable td:nth-child(2),
+#attTable .name-input {
+  font-size: 25px !important;
+}
