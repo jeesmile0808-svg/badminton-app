@@ -5,7 +5,7 @@
 const fetch = require('node-fetch');
 
 const API_URL = 'https://api.anthropic.com/v1/messages';
-const MODEL = 'claude-sonnet-5-5';
+const MODEL = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
 
 function buildPrompt(roster) {
   const names = roster.players.join(', ');
