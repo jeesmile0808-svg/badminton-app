@@ -85,8 +85,8 @@ async function parseAttendance({ text, imageBase64, imageMediaType, roster }) {
   }
 
   const data = await res.json();
-  const rawText = data.content && data.content[0] && data.content[0].text;
-  if (!rawText) throw new Error('ไม่ได้รับข้อความตอบกลับจาก Claude');
+ const rawText = data.content && data.content[0] && data.content[0].text;
+  if (!rawText) throw new Error('ไม่ได้รับข้อความตอบกลับจาก Claude: ' + JSON.stringify(data).slice(0, 300));
 
   const jsonMatch = rawText.match(/\{[\s\S]*\}/);
   if (!jsonMatch) throw new Error('แยกผลลัพธ์ JSON จาก Claude ไม่ได้: ' + rawText);
